@@ -62,6 +62,12 @@ jobs:
         run: |
           cmake -S . -B build -G Ninja
           cmake --build build
+          echo "DLL dependencies:"
+          objdump -p build/garud.exe | grep "DLL Name" || true
+          if objdump -p build/garud.exe | grep -qiE "libgcc|libstdc|libwinpthread"; then
+            echo "garud.exe still depends on MinGW runtime DLLs" >&2
+            exit 1
+          fi
           mkdir -p package
           cp build/garud.exe package/garud.exe
 
