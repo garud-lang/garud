@@ -1,0 +1,18 @@
+task f(n: int) gives int {
+    var i = 0
+    repeat { i += 1; when i == n { stop; } }
+    yield i
+}
+task sign(n: int) gives int { when n > 0 { yield 1; } otherwise when n < 0 { yield -1; } otherwise { yield 0; } }
+task main() {
+    var s = 0
+    each i in 0 through 5 { when i == 3 { skip; } s += i; }
+    write(s)
+    var k = 0
+    during k < 3 { k += 1; }
+    write(k); write(f(4)); write(sign(-9)); write(sign(0))
+    each i in 5 to 2 { write("never"); }
+    var hi = 9223372036854775806
+    each i in 9223372036854775806 through 9223372036854775807 { hi = i; }
+    write(hi)
+}

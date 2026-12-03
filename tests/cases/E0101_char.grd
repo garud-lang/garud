@@ -1,0 +1,2 @@
+// error: E0101
+task main() { keep x = 5 @ 3; }

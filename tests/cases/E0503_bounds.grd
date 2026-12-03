@@ -1,0 +1,2 @@
+// error: E0503
+task main() { keep xs = [1, 2, 3]; write(xs[3]); }

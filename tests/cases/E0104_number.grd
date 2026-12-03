@@ -1,0 +1,2 @@
+// error: E0104
+task main() { keep x = 12abc; }

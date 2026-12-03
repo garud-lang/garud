@@ -1,0 +1,2 @@
+// error: E0302
+task main() { keep a = 1 + 2.0; }

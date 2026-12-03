@@ -1,0 +1,2 @@
+// error: E0308
+task main() { keep c = 1; when c { } }

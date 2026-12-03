@@ -1,0 +1,6 @@
+task main() {
+    keep a = read()
+    keep b = read()
+    write(a + "," + b)
+    show("no newline"); write()
+}

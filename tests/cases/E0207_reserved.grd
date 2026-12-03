@@ -1,0 +1,2 @@
+// error: E0207
+task main() { keep size = 1; }

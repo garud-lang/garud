@@ -1,0 +1,2 @@
+// error: E0307
+task main() { keep n = 5; write(n[0]); }

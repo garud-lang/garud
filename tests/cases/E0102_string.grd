@@ -1,0 +1,2 @@
+// error: E0102
+task main() { write("hello); }

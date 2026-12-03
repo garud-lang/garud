@@ -1,0 +1,5 @@
+25
+Line { a: Point { x: 0, y: 0 }, b: Point { x: 6, y: 4 } }
+true
+[]
+0

@@ -1,0 +1,3 @@
+// error: E0309
+shape P { x: int, y: int }
+task main() { keep a = P { x: 1 }; }

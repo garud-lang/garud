@@ -1,0 +1,2 @@
+// error: E0509
+task main() { keep f = 1e300; write(f as int); }

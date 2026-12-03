@@ -1,0 +1,2 @@
+// error: E0301
+task main() { keep x: int = "five"; }

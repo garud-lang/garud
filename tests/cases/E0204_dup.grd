@@ -1,0 +1,4 @@
+// error: E0204
+task a() { }
+task a() { }
+task main() { }

@@ -1,0 +1,10 @@
+task main() {
+    var sum = 0
+
+    each i in 1 through 5 {
+        sum += i
+    }
+
+    show("Sum: ")
+    write(sum)
+}

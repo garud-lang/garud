@@ -1,0 +1,2 @@
+// error: E0504
+task main() { var xs: [int] = []; take(xs); }

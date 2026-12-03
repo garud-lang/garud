@@ -1,0 +1,2 @@
+// error: E0508
+task main() { keep s = read(); }

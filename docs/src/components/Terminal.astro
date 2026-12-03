@@ -1,0 +1,14 @@
+---
+// A terminal panel for showing colored CLI output. `html` is trusted, author-written markup that uses the
+// span classes defined in custom.css (e = error, g = secondary, j = help, m = muted).
+interface Props {
+  title: string;
+  html: string;
+}
+const { title, html } = Astro.props;
+---
+
+<figure class="garud-demo">
+  <div class="garud-demo__bar"><span class="garud-demo__dot"></span>{title}</div>
+  <pre><code set:html={html} /></pre>
+</figure>

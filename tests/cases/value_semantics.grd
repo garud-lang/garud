@@ -1,0 +1,18 @@
+task change(var a: [int]) { a[0] = 99; }
+shape B { v: [int] }
+task main() {
+    var x = [1, 2, 3]
+    keep y = x
+    x[0] = 5
+    change(y)
+    write(x); write(y)
+    var b = B { v: [1] }
+    keep c = b
+    append(b.v, 2)
+    write(b); write(c)
+    var g = [[1], [2]]
+    keep h = g
+    g[1][0] = 7
+    write(g); write(h)
+    each v in x { x[0] = 100; write(v); }
+}

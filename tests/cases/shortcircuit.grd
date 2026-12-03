@@ -1,0 +1,6 @@
+task boom() gives bool { write("boom"); yield yes; }
+task main() {
+    when no and boom() { write("x"); }
+    when yes or boom() { write("ok"); }
+    when not no and 1 < 2 and 2 <= 2 { write("fine"); }
+}

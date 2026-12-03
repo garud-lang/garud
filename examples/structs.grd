@@ -1,0 +1,12 @@
+shape Point { x: int, y: int }
+shape Line { a: Point, b: Point }
+task len2(l: Line) gives int { keep dx = l.b.x - l.a.x; keep dy = l.b.y - l.a.y; yield dx*dx + dy*dy; }
+task main() {
+    var l = Line { a: Point { y: 0, x: 0 }, b: Point { x: 3, y: 4 } }
+    write(len2(l))
+    l.b.x += 3
+    write(l)
+    write(l.a == Point { x: 0, y: 0 })
+    keep empty: [Point] = []
+    write(empty); write(size(empty))
+}

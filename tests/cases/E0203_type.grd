@@ -1,0 +1,2 @@
+// error: E0203
+task main() { keep p: Point = 1; }

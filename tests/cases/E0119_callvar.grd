@@ -1,0 +1,2 @@
+// error: E0119
+task main() { keep f = 3; f(1); }

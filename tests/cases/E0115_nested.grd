@@ -1,0 +1,2 @@
+// error: E0115
+task main() { task inner() { } }

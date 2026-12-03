@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.asset }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            asset: garud-linux-x86_64.tar.gz
+            platform: linux
+
+          - runner: ubuntu-24.04-arm
+            asset: garud-linux-arm64.tar.gz
+            platform: linux
+
+          - runner: macos-15-intel
+            asset: garud-macos-x86_64.tar.gz
+            platform: macos
+
+          - runner: windows-latest
+            asset: garud-windows-x86_64.zip
+            platform: windows
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build on Linux and macOS
+        if: matrix.platform != 'windows'
+        run: |
+          make
+          mkdir -p package
+          cp garud package/garud
+
+      - name: Set up MinGW-w64
+        if: matrix.platform == 'windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-toolchain
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+
+      - name: Build on Windows
+        if: matrix.platform == 'windows'
+        shell: msys2 {0}
+        run: |
+          cmake -S . -B build -G Ninja
+          cmake --build build
+          mkdir -p package
+          cp build/garud.exe package/garud.exe
+
+      - name: Package Unix binary
+        if: matrix.platform != 'windows'
+        run: tar -czf "${{ matrix.asset }}" -C package garud
+
+      - name: Package Windows binary
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: Compress-Archive -Path package/garud.exe -DestinationPath "${{ matrix.asset }}"
+
+      - name: Upload release asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download all platform packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        working-directory: release-assets
+        run: sha256sum * > SHA256SUMS
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

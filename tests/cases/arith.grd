@@ -1,0 +1,5 @@
+task main() {
+    write(7 / 2); write(-7 / 2); write(-7 % 3); write(2.0 * 3.5)
+    write(7 as float / 2.0); write(3.9 as int); write(1_000 + 1)
+    write(1e3); write(0.1 + 0.2)
+}

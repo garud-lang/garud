@@ -1,0 +1,6 @@
+task main() {
+    keep s = "héllo"
+    write(size("abc")); write("a" + "b" < "c"); write("abc"[1])
+    write("n=" + 5 as string); write("42" as int + 1); write("2.5" as float)
+    write(yes as string); write(["a", "b\n"])
+}

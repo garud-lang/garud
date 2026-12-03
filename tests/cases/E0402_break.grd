@@ -1,0 +1,2 @@
+// error: E0402
+task main() { stop; }

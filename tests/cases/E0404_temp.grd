@@ -1,0 +1,4 @@
+// error: E0404
+shape P { x: int }
+task make() gives P { yield P { x: 1 }; }
+task main() { make().x = 1; }

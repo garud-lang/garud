@@ -1,0 +1,41 @@
+shape Request {
+    method: string,
+    path: string,
+}
+
+shape Response {
+    status: int,
+    body: string,
+}
+
+task respond(status: int, body: string) gives Response {
+    yield Response { status: status, body: body };
+}
+
+task route(req: Request) gives Response {
+    when req.method != "GET" {
+        yield respond(405, "method_not_allowed");
+    }
+
+    when req.path == "/" {
+        yield respond(200, "OK");
+    } otherwise when req.path == "/health" {
+        yield respond(200, "OK");
+    } otherwise {
+        yield respond(404, "NOT_FOUND");
+    }
+}
+
+task main() {
+    keep requests = [
+        Request { method: "GET", path: "/" },
+        Request { method: "GET", path: "/health" },
+        Request { method: "POST", path: "/health" },
+        Request { method: "GET", path: "/not-found" },
+    ];
+
+    each req in requests {
+        keep res = route(req);
+        write(req.method + " " + req.path + " -> " + res.status as string + " " + res.body)
+    }
+}

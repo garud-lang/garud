@@ -1,0 +1,49 @@
+task main() {
+    write("\n\t---- Calculator ----\n")
+
+    repeat {
+        write("\t1) Addition")
+        write("\t2) Subtraction")
+        write("\t3) Division")
+        write("\t4) Multiplication")
+        write("\t5) Exit")
+
+        show("\n\tEnter your choice: ")
+        var choice = read()
+
+        when choice as int == 5 {
+            write("Goodbye!")
+            stop;
+        } otherwise when choice as int < 1 or choice as int > 5 {
+            write("Invalid choice!")
+            skip;
+        }
+
+        show("\n\tEnter n1: ")
+        var n1 = read()
+
+        show("\tEnter n2: ")
+        var n2 = read()
+
+        when choice as int == 1 {
+            write("Result: ")
+            write(n1 as float + n2 as float)
+
+        } otherwise when choice as int == 2 {
+            write("Result: ")
+            write(n1 as float - n2 as float)
+
+        } otherwise when choice as int == 3 {
+            when n2 as float == 0.0 {
+                write("Error: Cannot divide by zero!")
+            } otherwise {
+                write("Result: ")
+                write(n1 as float / n2 as float)
+            }
+
+        } otherwise when choice as int == 4 {
+            write("Result: ")
+            write(n1 as float * n2 as float)
+        }
+    }
+}

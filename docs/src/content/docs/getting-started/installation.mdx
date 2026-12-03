@@ -1,0 +1,120 @@
+---
+title: Installation
+description: Install Garud on macOS, Linux or Windows with a one-line installer or a package manager, or build it from source.
+---
+
+import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components';
+
+Garud ships as a single prebuilt executable named `garud` for macOS, Linux and Windows.
+
+<Aside type="caution" title="Beta">
+Garud is in beta, so syntax and tooling can still change. The source is at [github.com/garud-lang/garud](https://github.com/garud-lang/garud).
+</Aside>
+
+## Install
+
+<Tabs syncKey="os">
+  <TabItem label="macOS / Linux">
+  ```sh
+  curl -fsSL https://raw.githubusercontent.com/garud-lang/garud/main/scripts/install.sh | sh
+  ```
+  The script installs `garud` to `~/.garud/bin` and prints the line to add to your `PATH`.
+
+  </TabItem>
+  <TabItem label="Windows">
+  In PowerShell:
+
+  ```powershell
+  irm https://raw.githubusercontent.com/garud-lang/garud/main/scripts/install.ps1 | iex
+  ```
+  The script installs `garud.exe` to `%LOCALAPPDATA%\Garud\bin` and adds it to your user `PATH`. Open a new terminal
+  afterwards.
+
+  With [Scoop](https://scoop.sh/):
+
+  ```powershell
+  scoop bucket add garud https://github.com/garud-lang/scoop-garud
+  scoop install garud
+  ```
+  </TabItem>
+</Tabs>
+
+## Verify
+
+```sh
+garud --version
+```
+
+## Choose a version
+
+Both installers read `GARUD_VERSION`:
+
+```sh
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/garud-lang/garud/main/scripts/install.sh | GARUD_VERSION=v0.1.0 sh
+```
+
+```powershell
+# Windows
+$env:GARUD_VERSION = 'v0.1.0'; irm https://raw.githubusercontent.com/garud-lang/garud/main/scripts/install.ps1 | iex
+```
+
+## Manual download
+
+Every release on GitHub includes these files, plus a `SHA256SUMS` file:
+
+| Platform | File |
+| --- | --- |
+| Linux x86-64 | `garud-linux-x86_64.tar.gz` |
+| Linux ARM64 | `garud-linux-arm64.tar.gz` |
+| macOS Intel | `garud-macos-x86_64.tar.gz` |
+| macOS Apple Silicon | not prebuilt yet; [build from source](#build-from-source) |
+| Windows x86-64 | `garud-windows-x86_64.zip` |
+
+Extract the archive and put `garud` somewhere on your `PATH`. The installers verify the checksum for you.
+
+## Build from source
+
+You only need this to contribute or to run an unreleased version. It requires a **C++17** compiler, **pthreads**, and
+`make` or **CMake 3.14** or newer.
+
+<Steps>
+
+1. Clone the repository and enter it.
+
+   ```sh
+   git clone https://github.com/garud-lang/garud.git
+   cd garud
+   ```
+
+2. Build with `make`. The executable is created at `./garud`.
+
+   ```sh
+   make
+   ```
+
+   Prefer CMake? This creates the executable inside `build/`.
+
+   ```sh
+   cmake -B build
+   cmake --build build
+   ```
+
+3. Run the test suite.
+
+   ```sh
+   make test
+   ```
+
+   The suite has 57 cases and triggers every error code from `E0101` to `E0509` at least once.
+
+</Steps>
+
+## Update and uninstall
+
+Run the installer again to update. To uninstall, delete the `garud` executable: `~/.garud` on macOS and Linux,
+`%LOCALAPPDATA%\Garud` on Windows, or use `brew uninstall garud` / `scoop uninstall garud`.
+
+## Next
+
+Write [your first program](/getting-started/hello-world/).

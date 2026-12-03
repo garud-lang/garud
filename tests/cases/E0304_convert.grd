@@ -1,0 +1,2 @@
+// error: E0304
+task main() { keep b = 1 as bool; }

@@ -1,0 +1,99 @@
+---
+title: Garud
+description: An experimental programming language exploring a modern approach to backend development.
+template: splash
+banner:
+  content: 'Garud is <strong>open source</strong> and in <strong>beta</strong>. Expect changes before a stable release.'
+hero:
+  title: Garud
+  tagline: A statically typed language built for the backend. Readable syntax, strict rules, precise diagnostics.
+  image:
+    html: |
+      <figure class="garud-demo">
+      <div class="garud-demo__bar"><span class="garud-demo__dot"></span>router.grd</div>
+      <pre class="garud-demo__code"><code><span class="k">shape</span> Response { status: <span class="t">int</span>, body: <span class="t">string</span> }
+      
+      <span class="k">task</span> route(method: <span class="t">string</span>, path: <span class="t">string</span>) <span class="k">gives</span> Response {
+          <span class="k">when</span> method != <span class="s">&quot;GET&quot;</span> {
+              <span class="k">yield</span> Response { status: <span class="n">405</span>, body: <span class="s">&quot;method not allowed&quot;</span> }
+          }
+          <span class="k">when</span> path == <span class="s">&quot;/health&quot;</span> {
+              <span class="k">yield</span> Response { status: <span class="n">200</span>, body: <span class="s">&quot;ok&quot;</span> }
+          }
+          <span class="k">yield</span> Response { status: <span class="n">404</span>, body: <span class="s">&quot;not found&quot;</span> }
+      }
+      
+      <span class="k">task</span> main() {
+          <span class="k">keep</span> res = route(<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/health&quot;</span>)
+          <span class="f">write</span>(res.status)
+          <span class="f">write</span>(res.body)
+      }</code></pre>
+      <div class="garud-demo__bar garud-demo__bar--out">$ garud router.grd</div>
+      <pre class="garud-demo__out"><code>405
+      method not allowed</code></pre>
+      </figure>
+  actions:
+    - text: Get started
+      link: /garud/getting-started/introduction/
+    - text: Install
+      link: /garud/getting-started/installation/
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/garud-lang/garud
+      icon: external
+      variant: minimal
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import Terminal from '../../components/Terminal.astro';
+
+<div class="landing">
+
+## Designed to be predictable
+
+<dl class="principles">
+  <div>
+    <dt>Statically typed</dt>
+    <dd>Every value has a type that is checked before the program runs. There are no implicit conversions and no truthy values.</dd>
+  </div>
+  <div>
+    <dt>Readable by default</dt>
+    <dd>Keywords such as <code>task</code>, <code>keep</code>, <code>when</code> and <code>yield</code> say what they do. Semicolons are optional.</dd>
+  </div>
+  <div>
+    <dt>Safe by construction</dt>
+    <dd>Bindings are immutable unless declared <code>var</code>, shadowing is rejected, and integer overflow is an error rather than a silent wrap.</dd>
+  </div>
+  <div>
+    <dt>Errors you can act on</dt>
+    <dd>Diagnostics point at the exact span, suggest a fix, and carry a stable code that <code>garud --explain</code> describes in full.</dd>
+  </div>
+</dl>
+
+## A diagnostic, in full
+
+Assigning to a binding that was declared with `keep` is rejected before the program runs. The message shows where the
+binding was declared and how to fix it. In a terminal the same message is colored: the error in ember, the secondary
+location in gold and the suggested fix in jade.
+
+<Terminal title="$ garud oops.grd" html={`<span class="e">error[E0401]</span><strong>: cannot assign to &#96;x&#96;, as it is not declared as mutable</strong>
+ <span class="m">--&gt;</span> oops.grd:3:5
+  <span class="m">|</span>
+<span class="m">2</span> <span class="m">|</span>     keep x = 1
+  <span class="m">|</span>          <span class="g">- declared here without &#96;var&#96;</span>
+<span class="m">3</span> <span class="m">|</span>     x = 2
+  <span class="m">|</span>     <span class="e">^ not mutable</span>
+  <span class="m">|</span>
+  <span class="m">=</span> <span class="j">help:</span> declare it with &#96;var x&#96;
+  <span class="m">=</span> <span class="m">explain:</span> run &#96;garud --explain E0401&#96; for details`} />
+
+## Documentation
+
+<CardGrid>
+  <LinkCard title="Installation" description="Install Garud on macOS, Linux or Windows." href="/getting-started/installation/" />
+  <LinkCard title="Language guide" description="Syntax, types, control flow, tasks and shapes." href="/language/syntax/" />
+  <LinkCard title="Projects" description="Complete programs, from a route handler to a calculator." href="/projects/route-handler/" />
+  <LinkCard title="Reference" description="Keywords, built-ins, rules, the CLI and every error code." href="/reference/keywords/" />
+</CardGrid>
+
+</div>

@@ -1,0 +1,2 @@
+// error: E0112
+task main() { keep x = 1 keep y = 2 }

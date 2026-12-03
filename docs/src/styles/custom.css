@@ -1,0 +1,198 @@
+/* Garud documentation theme: Ember & Obsidian.
+
+   Obsidian  #171513  page background (dark)
+   Ember     #E85D2A  logo, links, active states
+   Gold      #F2B84B  inline code, keywords, highlights
+   Manuscript #F3EBDD text (dark) and page background (light)
+   Jade      #477C72  types, notes, success
+
+   Light mode keeps the same hues but darkens the text roles (ember #B23E12, gold #8A5A0A, jade #3A6A61) so
+   every pair meets WCAG AA on Manuscript. Ember and Gold stay at full strength wherever they are fills. */
+
+:root {
+  --sl-font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --garud-display: 'Alegreya', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sl-content-width: 46rem;
+  --sl-text-body: 1.0625rem;
+  --garud-radius: 5px;
+
+  /* Dark: Obsidian */
+  --sl-color-white: #f3ebdd;
+  --sl-color-gray-1: #ddd3c3;
+  --sl-color-gray-2: #bdb2a2;
+  --sl-color-gray-3: #8f8579;
+  --sl-color-gray-4: #5f574d;
+  --sl-color-gray-5: #2e2924;
+  --sl-color-gray-6: #1f1c19;
+  --sl-color-black: #171513;
+
+  --sl-color-accent-low: #3a1c12;
+  --sl-color-accent: #e85d2a;
+  --sl-color-accent-high: #f29a74;
+  --sl-color-text-accent: #e85d2a;
+
+  --garud-ember: #e85d2a;
+  --garud-gold: #f2b84b;
+  --garud-jade: #477c72;
+  --garud-code-ink: #f2b84b;      /* inline code */
+  --garud-rule: #2e2924;
+  --garud-surface: #1f1c19;
+
+  /* syntax */
+  --garud-tok-key: #f2b84b;
+  --garud-tok-type: #6fb0a3;
+  --garud-tok-str: #e3a57f;
+  --garud-tok-num: #f5d28a;
+  --garud-tok-fn: #f08a62;
+  --garud-tok-muted: #8f8579;
+
+  /* asides: note = jade, tip = gold, caution = ember, danger = red */
+  --sl-color-blue-low: #16302b;   --sl-color-blue: #477c72;   --sl-color-blue-high: #86c2b5;
+  --sl-color-green-low: #16302b;  --sl-color-green: #477c72;  --sl-color-green-high: #86c2b5;
+  --sl-color-purple-low: #38290c; --sl-color-purple: #c99a3a; --sl-color-purple-high: #f2b84b;
+  --sl-color-orange-low: #3a1c12; --sl-color-orange: #e85d2a; --sl-color-orange-high: #f29a74;
+  --sl-color-red-low: #3f1612;    --sl-color-red: #c43a22;    --sl-color-red-high: #ee7b66;
+}
+
+:root[data-theme='light'] {
+  /* Light: Manuscript */
+  --sl-color-white: #1d1913;
+  --sl-color-gray-1: #2c261d;
+  --sl-color-gray-2: #4b4336;
+  --sl-color-gray-3: #6c6252;
+  --sl-color-gray-4: #9a8f7c;
+  --sl-color-gray-5: #d6ccb9;
+  --sl-color-gray-6: #e8dfcd;
+  --sl-color-gray-7: #efe7d7;
+  --sl-color-black: #f3ebdd;
+
+  --sl-color-accent-low: #f4d9c8;
+  --sl-color-accent: #b23e12;
+  --sl-color-accent-high: #7c2a0a;
+  --sl-color-text-accent: #b23e12;
+
+  --garud-code-ink: #8a5a0a;
+  --garud-rule: #d6ccb9;
+  --garud-surface: #e8dfcd;
+
+  --garud-tok-key: #8a5a0a;
+  --garud-tok-type: #3a6a61;
+  --garud-tok-str: #9a4b26;
+  --garud-tok-num: #7a5a10;
+  --garud-tok-fn: #b23e12;
+  --garud-tok-muted: #6c6252;
+
+  --sl-color-blue-low: #dbe8e3;   --sl-color-blue: #477c72;   --sl-color-blue-high: #2f5f56;
+  --sl-color-green-low: #dbe8e3;  --sl-color-green: #477c72;  --sl-color-green-high: #2f5f56;
+  --sl-color-purple-low: #f6e6bf; --sl-color-purple: #b77f12; --sl-color-purple-high: #7a5206;
+  --sl-color-orange-low: #f6dccb; --sl-color-orange: #b23e12; --sl-color-orange-high: #7c2a0a;
+  --sl-color-red-low: #f5d3cb;    --sl-color-red: #a8281a;    --sl-color-red-high: #7a1a10;
+}
+
+/* ---------- Header ---------- */
+header.header { border-bottom: 1px solid var(--garud-rule); }
+.site-title { font-family: var(--garud-display); font-weight: 700; font-size: 1.4rem; letter-spacing: 0.005em; gap: 0.7rem; }
+.site-title img { height: 1.7rem; width: auto; }
+
+/* ---------- Typography ---------- */
+main h1, .sl-markdown-content :is(h2, h3, h4) {
+  font-family: var(--garud-display);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--sl-color-white);
+}
+main h1 { font-size: 2.6rem; line-height: 1.1; }
+.sl-markdown-content h2 { font-size: 1.85rem; line-height: 1.2; margin-top: 2.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--garud-rule); }
+.sl-markdown-content h3 { font-size: 1.4rem; line-height: 1.25; }
+.sl-markdown-content { line-height: 1.7; }
+.sl-markdown-content a:not(.sl-link-button) { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+.sl-markdown-content :not(pre) > code {
+  font-size: 0.86em;
+  padding: 0.1em 0.38em;
+  border-radius: 3px;
+  background: var(--garud-surface);
+  border: 1px solid var(--garud-rule);
+  color: var(--garud-code-ink);
+}
+.sl-markdown-content a > code { color: inherit; }
+
+/* ---------- Tables ---------- */
+.sl-markdown-content table { display: table; width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.sl-markdown-content th { text-align: left; font-weight: 700; color: var(--sl-color-white); border-bottom: 2px solid var(--sl-color-gray-4); padding: 0.55rem 0.8rem; }
+.sl-markdown-content td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--garud-rule); vertical-align: top; }
+.sl-markdown-content tr:nth-child(2n) { background: transparent; }
+
+/* ---------- Components ---------- */
+.sl-markdown-content .starlight-aside { border-radius: var(--garud-radius); border-width: 0 0 0 3px; padding: 0.9rem 1.1rem; }
+.sl-link-card, .sl-markdown-content .card { border-radius: var(--garud-radius); box-shadow: none; border: 1px solid var(--garud-rule); background: transparent; }
+.sl-link-card:hover { border-color: var(--sl-color-accent); background: transparent; }
+.sl-link-card .title { font-family: var(--garud-display); font-size: 1.2rem; font-weight: 700; }
+.sl-badge { border-radius: 3px; }
+nav.sidebar a[aria-current='page'] { border-radius: var(--garud-radius); }
+.sl-banner { background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); font-size: 0.92rem; border-bottom: 1px solid var(--garud-rule); }
+.sl-banner a { color: inherit; }
+.sl-banner :where(strong) { color: inherit; }
+:focus-visible { outline: 2px solid var(--garud-gold); outline-offset: 2px; }
+:root[data-theme='light'] :focus-visible { outline-color: var(--sl-color-accent); }
+
+/* ---------- Landing ---------- */
+[data-has-hero] .hero { padding-block: clamp(2.5rem, 7vw, 5rem); gap: clamp(2rem, 5vw, 3.5rem); }
+
+/* The emblem opens the page: it sits above the name and carries the colour. */
+[data-has-hero] .hero .copy::before {
+  content: '';
+  display: block;
+  width: clamp(10rem, 24vw, 15rem);
+  aspect-ratio: 902 / 579;
+  margin-bottom: 0.9rem;
+  background: url('../assets/garud-emblem.png') left center / contain no-repeat;
+}
+@media (max-width: 49.99rem) {
+  [data-has-hero] .hero .copy::before { background-position: center; }
+}
+[data-has-hero] .hero h1 {
+  font-family: var(--garud-display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+[data-has-hero] .hero .tagline { font-size: 1.2rem; line-height: 1.55; max-width: 30rem; color: var(--sl-color-gray-2); }
+@media (min-width: 50rem) {
+  [data-has-hero] .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; text-align: start; }
+  [data-has-hero] .hero .sl-flex { justify-content: flex-start; }
+}
+
+/* Source / terminal panels (landing page) */
+.garud-demo { margin: 0; width: 100%; border: 1px solid var(--garud-rule); border-radius: var(--garud-radius); background: var(--garud-surface); overflow: hidden; text-align: left; }
+.garud-demo__bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.9rem; font: 500 0.78rem var(--sl-font-mono); color: var(--sl-color-gray-3); border-bottom: 1px solid var(--garud-rule); }
+.garud-demo__bar--out { border-top: 1px solid var(--garud-rule); }
+.garud-demo__dot { width: 0.55rem; height: 0.55rem; border-radius: 1px; background: var(--garud-ember); }
+.garud-demo pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; font: 400 0.82rem/1.7 var(--sl-font-mono); color: var(--sl-color-gray-1); background: none; border: 0; }
+.garud-demo code { font: inherit; background: none; border: 0; padding: 0; color: inherit; }
+.garud-demo .k { color: var(--garud-tok-key); }
+.garud-demo .t { color: var(--garud-tok-type); }
+.garud-demo .s { color: var(--garud-tok-str); }
+.garud-demo .n { color: var(--garud-tok-num); }
+.garud-demo .f { color: var(--garud-tok-fn); }
+.garud-demo .m { color: var(--garud-tok-muted); }
+.garud-demo .e { color: var(--garud-ember); font-weight: 700; }
+:root[data-theme='light'] .garud-demo .e { color: var(--sl-color-accent); }
+.garud-demo .g { color: var(--garud-tok-key); }
+.garud-demo .j { color: var(--garud-tok-type); }
+.garud-demo__out { background: var(--sl-color-black); }
+
+.landing { max-width: 52rem; margin-inline: auto; }
+.landing .principles { display: grid; grid-template-columns: 1fr; gap: 0; margin: 1.2rem 0 0; }
+.landing .principles > div { padding: 1rem 0; border-top: 1px solid var(--garud-rule); }
+.landing .principles > div:last-child { border-bottom: 1px solid var(--garud-rule); }
+.landing .principles dt { font-family: var(--garud-display); font-weight: 700; font-size: 1.25rem; color: var(--sl-color-white); }
+.landing .principles dd { margin: 0.25rem 0 0; color: var(--sl-color-gray-2); }
+@media (min-width: 50rem) {
+  .landing .principles > div { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem; }
+  .landing .principles dd { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

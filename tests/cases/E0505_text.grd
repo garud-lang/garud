@@ -1,0 +1,2 @@
+// error: E0505
+task main() { keep n = "12a" as int; }

@@ -1,0 +1,3 @@
+// error: E0303
+task add(a: int, b: int) gives int { yield a + b; }
+task main() { add(1); }

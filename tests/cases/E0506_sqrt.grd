@@ -1,0 +1,2 @@
+// error: E0506
+task main() { write(root(0.0 - 1.0)); }

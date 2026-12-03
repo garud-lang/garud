@@ -1,0 +1,2 @@
+// error: E0502
+task main() { keep m = 9223372036854775807; write(m + 1); }

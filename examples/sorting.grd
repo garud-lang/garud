@@ -1,0 +1,8 @@
+task main() {
+    var xs = [5, 2, 9, 1, 7]
+    keep n = size(xs)
+    each i in 0 to n { each j in 0 to n - 1 - i { when xs[j] > xs[j + 1] { keep t = xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t; } } }
+    write(xs)
+    keep top = take(xs)
+    write(top); write(size(xs)); write(magnitude(-4)); write(magnitude(-2.5)); write(root(16.0))
+}
